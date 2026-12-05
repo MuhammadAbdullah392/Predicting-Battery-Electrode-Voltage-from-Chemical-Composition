@@ -5,4 +5,3 @@ Goal is to Build and evaluate machine learning models that predict the average v
 
 
 **Author:** Muhammad Abdullah
-**Date:** 02/2025
