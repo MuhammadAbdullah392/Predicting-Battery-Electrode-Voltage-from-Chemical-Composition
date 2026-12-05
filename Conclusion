@@ -1,8 +1,12 @@
-In this project. I trained models to predict the average voltage of Li-, Na- and K-ion electrode materials from composition alone. Predicting the median voltage every time gave a mean absolute error (MAE) of about 0.91 V, and a simple Ridge regression improved this only to 0.69 V (R² of 0.39). 
+In this project. I trained models to predict the average voltage of Li-, Na- and K-ion electrode materials from composition alone. 
+Predicting the median voltage every time gave a mean absolute error (MAE) of about 0.91 V, and a simple Ridge regression improved this only to 0.69 V (R² of 0.39). 
 The tree-based models did better: after tuning, XGBoost reached a test R² of about 0.57 and an MAE of about 0.56 V on materials the model had never seen, with the random forest close behind. 
 I split the data by framework formula so the same composition could not appear in both training and test sets, which is why the score is lower than a random split would give but more honest. 
 The most important features were the mean covalent radius and the mean electronegativity of the elements in the framework, which fits with the idea that bonding character and the inductive effect strongly affect voltage. 
 At the element level, materials containing Ni, Co, Mn and P had higher average voltages in the Li-ion data, while those containing Ti, Nb, Sn and V had lower ones (Ti and Nb by almost 0.9 V). 
 This is in line with the known redox behaviour of these metals, where early transition metals work at low potentials and Ni and Co couples work at high ones. 
-The effect of oxygen and phosphorus is partly because they define the oxide and phosphate families, so I would not treat them as simple causes. A model of around 0.56 V error is not accurate enough to replace calculations, but it is useful for quickly ranking candidates. 
+The effect of oxygen and phosphorus is partly because they define the oxide and phosphate families, so I would not treat them as simple causes. 
+A model of around 0.56 V error is not accurate enough to replace calculations, but it is useful for quickly ranking candidates. 
+
+
 The main limits are that it uses composition only and no crystal structure, the voltages are DFT-computed and not experimental, and the dataset is small. Adding structural features or trying a graph neural network would be the next step.
