@@ -1,4 +1,4 @@
-**Conclusion**
+#Conclusion
 
 
 In this project. I trained models to predict the average voltage of Li-, Na- and K-ion electrode materials from composition alone. Predicting the median voltage every time gave a mean absolute error (MAE) of about 0.91 V, and a simple Ridge regression improved this only to 0.69 V (R² of 0.39). 
